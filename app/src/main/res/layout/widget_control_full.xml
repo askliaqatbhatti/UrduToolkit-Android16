@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_widget"
+    android:padding="12dp"
+    android:layoutDirection="rtl">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="8dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:id="@+id/w_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="#F8FAFC"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/w_status_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="کوئک کنٹرول"
+            android:textColor="#94A3B8"
+            android:textSize="10sp"
+            android:layout_marginEnd="8dp" />
+
+        <ImageView
+            android:id="@+id/w_btn_refresh"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:padding="2dp"
+            android:src="@drawable/ic_refresh"
+            android:contentDescription="تازہ کریں"
+            android:alpha="0.85" />
+    </LinearLayout>
+
+    <!-- Row 1: Internet, Wi-Fi, Bluetooth -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginBottom="6dp">
+
+        <!-- Internet -->
+        <LinearLayout
+            android:id="@+id/tile_internet"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginEnd="4dp">
+            <ImageView
+                android:id="@+id/icon_internet"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_internet"
+                android:contentDescription="@string/label_internet" />
+            <TextView
+                android:id="@+id/txt_internet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_internet"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Wi-Fi -->
+        <LinearLayout
+            android:id="@+id/tile_wifi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp">
+            <ImageView
+                android:id="@+id/icon_wifi"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_wifi"
+                android:contentDescription="@string/label_wifi" />
+            <TextView
+                android:id="@+id/txt_wifi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_wifi"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Bluetooth -->
+        <LinearLayout
+            android:id="@+id/tile_bluetooth"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginStart="4dp">
+            <ImageView
+                android:id="@+id/icon_bluetooth"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_bluetooth"
+                android:contentDescription="@string/label_bluetooth" />
+            <TextView
+                android:id="@+id/txt_bluetooth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_bluetooth"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 2: Hotspot, Flashlight, Location -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- Hotspot -->
+        <LinearLayout
+            android:id="@+id/tile_hotspot"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginEnd="4dp">
+            <ImageView
+                android:id="@+id/icon_hotspot"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_hotspot"
+                android:contentDescription="@string/label_hotspot" />
+            <TextView
+                android:id="@+id/txt_hotspot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_hotspot"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Flashlight -->
+        <LinearLayout
+            android:id="@+id/tile_flashlight"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp">
+            <ImageView
+                android:id="@+id/icon_flashlight"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_flashlight"
+                android:contentDescription="@string/label_flashlight" />
+            <TextView
+                android:id="@+id/txt_flashlight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_flashlight"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Location -->
+        <LinearLayout
+            android:id="@+id/tile_location"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_tile_off"
+            android:padding="4dp"
+            android:layout_marginStart="4dp">
+            <ImageView
+                android:id="@+id/icon_location"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_location"
+                android:contentDescription="@string/label_location" />
+            <TextView
+                android:id="@+id/txt_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_location"
+                android:textColor="#F8FAFC"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

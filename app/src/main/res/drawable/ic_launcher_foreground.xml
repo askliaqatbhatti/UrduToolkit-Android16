@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 2x2 rounded utility grid icon -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M34,26h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8H34a8,8 0 0,1 -8,-8V34a8,8 0 0,1 8,-8z" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M62,26h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8H62a8,8 0 0,1 -8,-8V34a8,8 0 0,1 8,-8z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M34,54h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8H34a8,8 0 0,1 -8,-8V62a8,8 0 0,1 8,-8z" />
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M62,54h14a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8H62a8,8 0 0,1 -8,-8V62a8,8 0 0,1 8,-8z" />
+    <!-- Mini white glyphs inside tiles -->
+    <!-- Calendar dot bars (top-left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34h14v3H34zM34,40h6v6h-6zM42,40h6v6h-6z" />
+    <!-- Plus/Minus (top-right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,35h2v12h-2zM63,40h12v2H63z" />
+    <!-- Ruler ticks (bottom-left) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,63h3v12h-3zM36,63h6v2h-6zM36,68h4v2h-4zM36,73h6v2h-6z" />
+    <!-- Swap arrows (bottom-right) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63,66h10v-3l4,4 -4,4v-3H63zM75,72H65v-3l-4,4 4,4v-3h10z" />
+</vector>

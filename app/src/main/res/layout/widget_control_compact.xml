@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_widget"
+    android:padding="8dp"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:id="@+id/tile_internet"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_internet"
+            android:contentDescription="@string/label_internet" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tile_wifi"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_wifi"
+            android:contentDescription="@string/label_wifi" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tile_bluetooth"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_bluetooth"
+            android:contentDescription="@string/label_bluetooth" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tile_hotspot"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_hotspot"
+            android:contentDescription="@string/label_hotspot" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tile_flashlight"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_flashlight"
+            android:contentDescription="@string/label_flashlight" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tile_location"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:background="@drawable/bg_widget_tile_off"
+        android:layout_margin="2dp">
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_location"
+            android:contentDescription="@string/label_location" />
+    </LinearLayout>
+
+</LinearLayout>
