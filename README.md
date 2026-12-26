@@ -4,9 +4,11 @@
 
 A lightweight, offline Urdu RTL Android 16 (`targetSdk 36`, `minSdk 26`) utility app built for **Infinix Hot 60 Pro**.
 
-## ڈاؤن لوڈ / Download APK
+## براہِ راست APK ڈاؤن لوڈ / Direct APK Download
 
-تازہ ترین دستخط شدہ APK فائل **[Releases](https://github.com/askliaqatbhatti/UrduToolkit-Android16/releases/latest)** سے ڈاؤن لوڈ کریں۔
+- **[UrduToolkit-Android16.apk ڈاؤن لوڈ کریں (93 KB)](https://github.com/askliaqatbhatti/UrduToolkit-Android16/raw/main/releases/UrduToolkit-Android16.apk)**
+- **SHA-256:** `430e8175044a159cb2d6387f67a7e6b16a3fce1c41b7e7a15cd4bd5328bad40d`
+- **Release page:** [v1.0.0](https://github.com/askliaqatbhatti/UrduToolkit-Android16/releases/tag/v1.0.0)
 
 ## فیچرز / Features
 

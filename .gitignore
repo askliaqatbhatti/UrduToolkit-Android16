@@ -2,6 +2,8 @@ build/
 keystore/
 *.jks
 *.keystore
-*.apk
+*.idsig
 .gradle/
 local.properties
+UrduToolkit-Android16.apk
+!releases/UrduToolkit-Android16.apk
