@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
     private LinearLayout calWeekdayRow, calGridContainer;
 
     // Calculator state & views
-    private StringBuilder calcExpr = new StringBuilder();
+    private final StringBuilder calcExpr = new StringBuilder();
     private boolean calcJustEvaluated = false;
     private TextView tvCalcExpr, tvCalcPreview, tvCalcLastExpr;
     private LinearLayout calcSciPanel;
@@ -86,17 +86,23 @@ public class MainActivity extends Activity {
     private final CameraManager.TorchCallback torchCallback = new CameraManager.TorchCallback() {
         @Override
         public void onTorchModeChanged(String cameraId, boolean enabled) {
-            SystemControlHelper.setTorchStateCache(MainActivity.this, enabled);
-            refreshControlCards();
-            WidgetUpdater.updateAll(MainActivity.this);
+            if (isFinishing() || isDestroyed()) return;
+            try {
+                SystemControlHelper.setTorchStateCache(MainActivity.this, enabled);
+                refreshControlCards();
+                WidgetUpdater.updateAll(MainActivity.this);
+            } catch (Throwable ignored) {}
         }
     };
 
     private final BroadcastReceiver stateReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            refreshControlCards();
-            WidgetUpdater.updateAll(context);
+            if (isFinishing() || isDestroyed()) return;
+            try {
+                refreshControlCards();
+                WidgetUpdater.updateAll(context);
+            } catch (Throwable ignored) {}
         }
     };
 
@@ -106,20 +112,25 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Android 16 edge-to-edge transparency
-        Window w = getWindow();
-        w.setStatusBarColor(Color.TRANSPARENT);
-        w.setNavigationBarColor(Color.TRANSPARENT);
+        try {
+            Window w = getWindow();
+            if (w != null) {
+                w.setStatusBarColor(Color.TRANSPARENT);
+                w.setNavigationBarColor(Color.TRANSPARENT);
+            }
+        } catch (Throwable ignored) {}
 
         setContentView(R.layout.activity_main);
         applyEdgeToEdgeInsets();
 
-        initTabs();
+        // Initialize all tab views FIRST before selecting the initial tab
+        // (Previously initTabs() called selectTab(0) before homeDateGreg was initialized -> NPE crash!)
         initWidgetsDashboard();
         initCalendar();
         initCalculator();
         initConverter();
         initRuler();
+        initTabs();
 
         // Register torch callback
         try {
@@ -134,12 +145,14 @@ public class MainActivity extends Activity {
         final View header = findViewById(R.id.header_bar);
         final View bottomNav = findViewById(R.id.bottom_nav);
         final View root = findViewById(R.id.root_container);
+        if (header == null || bottomNav == null || root == null) return;
+
         final int baseHeaderTop = dp(12);
         final int baseBottomPad = dp(8);
 
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            int topInset;
-            int bottomInset;
+            int topInset = 0;
+            int bottomInset = 0;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 android.graphics.Insets sys = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
@@ -166,18 +179,20 @@ public class MainActivity extends Activity {
         WidgetUpdater.updateAll(this);
 
         if (!receiverRegistered) {
-            IntentFilter f = new IntentFilter();
-            f.addAction("android.net.conn.CONNECTIVITY_CHANGE");
-            f.addAction("android.net.wifi.WIFI_STATE_CHANGED");
-            f.addAction("android.bluetooth.adapter.action.STATE_CHANGED");
-            f.addAction("android.location.PROVIDERS_CHANGED");
-            f.addAction("android.location.MODE_CHANGED");
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                registerReceiver(stateReceiver, f, Context.RECEIVER_EXPORTED);
-            } else {
-                registerReceiver(stateReceiver, f);
-            }
-            receiverRegistered = true;
+            try {
+                IntentFilter f = new IntentFilter();
+                f.addAction("android.net.conn.CONNECTIVITY_CHANGE");
+                f.addAction("android.net.wifi.WIFI_STATE_CHANGED");
+                f.addAction("android.bluetooth.adapter.action.STATE_CHANGED");
+                f.addAction("android.location.PROVIDERS_CHANGED");
+                f.addAction("android.location.MODE_CHANGED");
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    registerReceiver(stateReceiver, f, Context.RECEIVER_EXPORTED);
+                } else {
+                    registerReceiver(stateReceiver, f);
+                }
+                receiverRegistered = true;
+            } catch (Throwable ignored) {}
         }
     }
 
@@ -250,11 +265,13 @@ public class MainActivity extends Activity {
 
         for (int i = 0; i < tabs.length; i++) {
             boolean active = (i == index);
-            tabs[i].setVisibility(active ? View.VISIBLE : View.GONE);
-            navContainers[i].setBackgroundResource(active ? R.drawable.bg_nav_pill : 0);
-            navTexts[i].setTextColor(active ? activeColor : inactiveColor);
-            navTexts[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
-            navIcons[i].setColorFilter(active ? activeColor : inactiveColor);
+            if (tabs[i] != null) tabs[i].setVisibility(active ? View.VISIBLE : View.GONE);
+            if (navContainers[i] != null) navContainers[i].setBackgroundResource(active ? R.drawable.bg_nav_pill : 0);
+            if (navTexts[i] != null) {
+                navTexts[i].setTextColor(active ? activeColor : inactiveColor);
+                navTexts[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
+            }
+            if (navIcons[i] != null) navIcons[i].setColorFilter(active ? activeColor : inactiveColor);
         }
 
         if (index == 0) {
@@ -300,7 +317,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.btn_refresh_controls).setOnClickListener(v -> {
             refreshControlCards();
             WidgetUpdater.updateAll(this);
-            toast("حالت تازہ کر دی گئی");
+            toast("Status refreshed");
         });
 
         findViewById(R.id.btn_pin_full_widget).setOnClickListener(v ->
@@ -315,25 +332,26 @@ public class MainActivity extends Activity {
     private void pinWidget(Class<?> providerClass) {
         try {
             AppWidgetManager awm = AppWidgetManager.getInstance(this);
-            if (awm.isRequestPinAppWidgetSupported()) {
+            if (awm != null && awm.isRequestPinAppWidgetSupported()) {
                 ComponentName cn = new ComponentName(this, providerClass);
                 boolean ok = awm.requestPinAppWidget(cn, null, null);
                 if (ok) {
-                    toast("ہوم اسکرین پر شامل کرنے کے لیے تصدیق کریں");
+                    toast("Confirm to add widget to your home screen");
                     return;
                 }
             }
         } catch (Throwable ignored) {}
-        toast("ہوم اسکرین پر خالی جگہ دبا کر رکھیں اور Widgets سے اردو ٹول کٹ شامل کریں");
+        toast("Long-press home screen > Widgets > Smart Toolkit to add");
     }
 
     private void updateHomeDates() {
+        if (homeDateGreg == null || homeDateHijri == null) return;
         Calendar now = Calendar.getInstance();
         int y = now.get(Calendar.YEAR);
         int m = now.get(Calendar.MONTH);
         int d = now.get(Calendar.DAY_OF_MONTH);
-        String dayName = HijriHelper.URDU_DAYS_SHORT[now.get(Calendar.DAY_OF_WEEK) - 1];
-        homeDateGreg.setText(dayName + "، " + d + " " + HijriHelper.URDU_GREG_MONTHS[m] + " " + y);
+        String dayName = HijriHelper.DAYS_FULL[now.get(Calendar.DAY_OF_WEEK) - 1];
+        homeDateGreg.setText(dayName + ", " + d + " " + HijriHelper.GREG_MONTHS[m] + " " + y);
 
         int[] h = HijriHelper.toHijri(y, m, d, HijriHelper.getOffset(this));
         homeDateHijri.setText(HijriHelper.formatHijri(h));
@@ -351,26 +369,26 @@ public class MainActivity extends Activity {
         boolean loc = SystemControlHelper.isLocationEnabled(this);
 
         cardInternet.setBackgroundResource(internet ? R.drawable.bg_widget_tile_emerald : R.drawable.bg_widget_tile_off);
-        statusInternet.setText(mobile ? "موبائل ڈیٹا آن" : (internet ? "انٹرنیٹ منسلک" : "آف لائن — پینل کھولیں"));
+        statusInternet.setText(mobile ? "Mobile Data ON" : (internet ? "Online" : "Offline — Open panel"));
 
         cardWifi.setBackgroundResource(wifi ? R.drawable.bg_widget_tile_blue : R.drawable.bg_widget_tile_off);
-        statusWifi.setText(wifiConn ? "منسلک" : (wifi ? "آن" : "آف — پینل کھولیں"));
+        statusWifi.setText(wifiConn ? "Connected" : (wifi ? "ON" : "OFF — Open panel"));
 
         cardBluetooth.setBackgroundResource(bt ? R.drawable.bg_widget_tile_cyan : R.drawable.bg_widget_tile_off);
-        statusBluetooth.setText(bt ? "آن" : "آف — سیٹنگ کھولیں");
+        statusBluetooth.setText(bt ? "ON" : "OFF — Open settings");
 
         cardHotspot.setBackgroundResource(hotspot ? R.drawable.bg_widget_tile_purple : R.drawable.bg_widget_tile_off);
-        statusHotspot.setText(hotspot ? "آن" : "کھولیں");
+        statusHotspot.setText(hotspot ? "ON" : "Open settings");
 
         cardFlashlight.setBackgroundResource(torch ? R.drawable.bg_widget_tile_amber : R.drawable.bg_widget_tile_off);
-        statusFlashlight.setText(torch ? "چالو ہے (بند کریں)" : "بند (فوری چلائیں)");
+        statusFlashlight.setText(torch ? "ON (Tap to turn off)" : "OFF (Instant toggle)");
 
         cardLocation.setBackgroundResource(loc ? R.drawable.bg_widget_tile_rose : R.drawable.bg_widget_tile_off);
-        statusLocation.setText(loc ? "آن" : "آف — سیٹنگ کھولیں");
+        statusLocation.setText(loc ? "ON" : "OFF — Open settings");
 
         int onCount = (internet ? 1 : 0) + (wifi ? 1 : 0) + (bt ? 1 : 0)
                 + (hotspot ? 1 : 0) + (torch ? 1 : 0) + (loc ? 1 : 0);
-        homeStatusLive.setText(onCount + " فیچرز اس وقت فعال ہیں • فلیش لائٹ فوری ٹوگل ہوتی ہے");
+        homeStatusLive.setText(onCount + " active • Flashlight toggles instantly");
     }
 
     // ==================== TAB 2: CALENDAR ====================
@@ -392,13 +410,12 @@ public class MainActivity extends Activity {
         selDay = today.get(Calendar.DAY_OF_MONTH);
 
         // Weekday headers
-        String[] headers = {"اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"};
         calWeekdayRow.removeAllViews();
         for (int i = 0; i < 7; i++) {
             TextView tv = new TextView(this);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
             tv.setLayoutParams(lp);
-            tv.setText(headers[i]);
+            tv.setText(HijriHelper.DAYS_SHORT[i]);
             tv.setGravity(Gravity.CENTER);
             tv.setTextSize(11f);
             tv.setTypeface(null, Typeface.BOLD);
@@ -452,10 +469,10 @@ public class MainActivity extends Activity {
             SharedPreferences sp = getSharedPreferences(SystemControlHelper.PREFS_NAME, MODE_PRIVATE);
             if (note.isEmpty()) {
                 sp.edit().remove(key).apply();
-                toast("نوٹ حذف کر دیا گیا");
+                toast("Note deleted");
             } else {
                 sp.edit().putString(key, note).apply();
-                toast("نوٹ محفوظ ہو گیا");
+                toast("Note saved");
             }
             renderCalendar();
         });
@@ -464,7 +481,7 @@ public class MainActivity extends Activity {
             String key = noteKey(selYear, selMonth0, selDay);
             getSharedPreferences(SystemControlHelper.PREFS_NAME, MODE_PRIVATE).edit().remove(key).apply();
             calNoteInput.setText("");
-            toast("نوٹ حذف ہو گیا");
+            toast("Note deleted");
             renderCalendar();
         });
 
@@ -477,8 +494,8 @@ public class MainActivity extends Activity {
 
     private void renderCalendar() {
         int offset = HijriHelper.getOffset(this);
-        calHijriOffsetLabel.setText("ہجری: " + (offset > 0 ? "+" + offset : offset));
-        calMonthTitle.setText(HijriHelper.URDU_GREG_MONTHS[calMonth0] + " " + calYear);
+        calHijriOffsetLabel.setText("Hijri: " + (offset > 0 ? "+" + offset : offset));
+        calMonthTitle.setText(HijriHelper.GREG_MONTHS[calMonth0] + " " + calYear);
 
         Calendar first = Calendar.getInstance();
         first.clear();
@@ -489,10 +506,10 @@ public class MainActivity extends Activity {
         int[] hStart = HijriHelper.toHijri(calYear, calMonth0, 1, offset);
         int[] hEnd = HijriHelper.toHijri(calYear, calMonth0, daysInMonth, offset);
         if (hStart[1] == hEnd[1]) {
-            calHijriTitle.setText(HijriHelper.URDU_HIJRI_MONTHS[hStart[1]] + " " + hStart[0] + " ہجری");
+            calHijriTitle.setText(HijriHelper.HIJRI_MONTHS[hStart[1]] + " " + hStart[0] + " AH");
         } else {
-            calHijriTitle.setText(HijriHelper.URDU_HIJRI_MONTHS[hStart[1]] + " / "
-                    + HijriHelper.URDU_HIJRI_MONTHS[hEnd[1]] + " " + hEnd[0] + " ہجری");
+            calHijriTitle.setText(HijriHelper.HIJRI_MONTHS[hStart[1]] + " / "
+                    + HijriHelper.HIJRI_MONTHS[hEnd[1]] + " " + hEnd[0] + " AH");
         }
 
         Calendar today = Calendar.getInstance();
@@ -573,13 +590,13 @@ public class MainActivity extends Activity {
         Calendar sc = Calendar.getInstance();
         sc.clear();
         sc.set(selYear, selMonth0, selDay);
-        String dName = HijriHelper.URDU_DAYS_SHORT[sc.get(Calendar.DAY_OF_WEEK) - 1];
-        calSelectedGreg.setText(dName + "، " + selDay + " " + HijriHelper.URDU_GREG_MONTHS[selMonth0] + " " + selYear);
+        String dName = HijriHelper.DAYS_FULL[sc.get(Calendar.DAY_OF_WEEK) - 1];
+        calSelectedGreg.setText(dName + ", " + selDay + " " + HijriHelper.GREG_MONTHS[selMonth0] + " " + selYear);
         int[] sh = HijriHelper.toHijri(selYear, selMonth0, selDay, offset);
         calSelectedHijri.setText(HijriHelper.formatHijri(sh));
         String event = HijriHelper.getIslamicEvent(sh[1], sh[2]);
         if (event != null) {
-            calSelectedEvent.setText("🌙 " + event);
+            calSelectedEvent.setText("★ " + event);
             calSelectedEvent.setVisibility(View.VISIBLE);
         } else {
             calSelectedEvent.setVisibility(View.GONE);
@@ -654,7 +671,7 @@ public class MainActivity extends Activity {
                 tvCalcExpr.setText(formatted);
                 tvCalcPreview.setText("");
             } catch (Throwable e) {
-                tvCalcPreview.setText("غلطی — درست حساب لکھیں");
+                tvCalcPreview.setText("Invalid expression");
             }
         });
     }
@@ -701,12 +718,12 @@ public class MainActivity extends Activity {
         SharedPreferences sp = getSharedPreferences(SystemControlHelper.PREFS_NAME, MODE_PRIVATE);
         String raw = sp.getString(KEY_CALC_HISTORY, "");
         if (raw.isEmpty()) {
-            toast("ابھی کوئی ہسٹری موجود نہیں ہے");
+            toast("No calculation history yet");
             return;
         }
         final String[] items = raw.split("\n");
         new AlertDialog.Builder(this)
-                .setTitle("کیلکولیٹر ہسٹری")
+                .setTitle("Calculation History")
                 .setItems(items, (dialog, which) -> {
                     String line = items[which];
                     int eq = line.indexOf('=');
@@ -718,9 +735,9 @@ public class MainActivity extends Activity {
                         updateCalcDisplay();
                     }
                 })
-                .setNegativeButton("ہسٹری صاف کریں", (d, w) ->
+                .setNegativeButton("Clear", (d, w) ->
                         sp.edit().remove(KEY_CALC_HISTORY).apply())
-                .setPositiveButton("بند کریں", null)
+                .setPositiveButton("Close", null)
                 .show();
     }
 
@@ -805,6 +822,7 @@ public class MainActivity extends Activity {
     }
 
     private void updateConversion() {
+        if (convAllResults == null || convResult == null || convInput == null) return;
         UnitConverterData.Category cat = UnitConverterData.CATEGORIES[currentConvCat];
         String text = convInput.getText().toString().trim();
         double val = 0;
@@ -820,7 +838,6 @@ public class MainActivity extends Activity {
         double res = UnitConverterData.convert(cat, val, fromIdx, toIdx);
         convResult.setText(UnitConverterData.formatValue(res) + " " + cat.units[toIdx].shortName);
 
-        // Populate full comparison list
         convAllResults.removeAllViews();
         for (int i = 0; i < cat.units.length; i++) {
             double v = UnitConverterData.convert(cat, val, fromIdx, i);
@@ -857,13 +874,17 @@ public class MainActivity extends Activity {
         rulerMeasureIn = findViewById(R.id.ruler_measure_in);
 
         rulerView.setOnMeasureListener(distMm -> {
-            rulerMeasureCm.setText(String.format(Locale.US, "%.2f cm  (%.1f mm)", distMm / 10f, distMm));
-            rulerMeasureIn.setText(String.format(Locale.US, "%.2f انچ", distMm / 25.4f));
+            if (rulerMeasureCm != null) {
+                rulerMeasureCm.setText(String.format(Locale.US, "%.2f cm  (%.1f mm)", distMm / 10f, distMm));
+            }
+            if (rulerMeasureIn != null) {
+                rulerMeasureIn.setText(String.format(Locale.US, "%.2f in", distMm / 25.4f));
+            }
         });
 
         findViewById(R.id.ruler_btn_rotate).setOnClickListener(v -> {
             rulerView.setHorizontal(!rulerView.isHorizontal());
-            toast(rulerView.isHorizontal() ? "افقی پیمانہ" : "عمودی پیمانہ");
+            toast(rulerView.isHorizontal() ? "Horizontal ruler" : "Vertical ruler");
         });
 
         findViewById(R.id.ruler_btn_reset).setOnClickListener(v -> rulerView.resetMarkers());
@@ -881,7 +902,7 @@ public class MainActivity extends Activity {
         layout.setGravity(Gravity.CENTER_HORIZONTAL);
 
         TextView info = new TextView(this);
-        info.setText("اپنا شناختی کارڈ (CNIC) یا ATM کارڈ کی چوڑائی (53.98 ملی میٹر / چھوٹی سائیڈ) نیچے سبز باکس پر رکھیں اور سلائیڈر سے بالکل برابر سیٹ کریں۔");
+        info.setText("Place the short edge of a CNIC or ATM card (53.98 mm) against the green bar and adjust the slider until it matches exactly.");
         info.setTextColor(getColor(R.color.text_primary));
         info.setTextSize(13f);
         info.setGravity(Gravity.CENTER);
@@ -896,7 +917,7 @@ public class MainActivity extends Activity {
         layout.addView(cardPreview);
 
         final TextView ppiLabel = new TextView(this);
-        ppiLabel.setText(String.format(Locale.US, "موجودہ سیٹنگ: %.2f px/mm (~%.0f PPI)",
+        ppiLabel.setText(String.format(Locale.US, "Current: %.2f px/mm (~%.0f PPI)",
                 currentPxPerMm, currentPxPerMm * 25.4f));
         ppiLabel.setTextColor(getColor(R.color.accent_amber));
         ppiLabel.setTextSize(12f);
@@ -925,24 +946,24 @@ public class MainActivity extends Activity {
                 int w = Math.min(maxPxWidth, Math.round(cardShortMm * val));
                 cardPreview.getLayoutParams().width = w;
                 cardPreview.requestLayout();
-                ppiLabel.setText(String.format(Locale.US, "سیٹنگ: %.2f px/mm (~%.0f PPI)", val, val * 25.4f));
+                ppiLabel.setText(String.format(Locale.US, "Setting: %.2f px/mm (~%.0f PPI)", val, val * 25.4f));
             }
             @Override public void onStartTrackingTouch(SeekBar sb) {}
             @Override public void onStopTrackingTouch(SeekBar sb) {}
         });
 
         new AlertDialog.Builder(this)
-                .setTitle("پیمانہ کیلیبریٹ کریں")
+                .setTitle("Calibrate Ruler")
                 .setView(layout)
-                .setPositiveButton("محفوظ کریں", (d, which) -> {
+                .setPositiveButton("Save", (d, which) -> {
                     rulerView.setCalibrationFactor(chosenPxPerMm[0]);
-                    toast("پیمانہ کیلیبریٹ ہو گیا");
+                    toast("Ruler calibrated");
                 })
-                .setNeutralButton("ڈیفالٹ (440 PPI)", (d, which) -> {
+                .setNeutralButton("Default (440 PPI)", (d, which) -> {
                     rulerView.resetCalibration();
-                    toast("ڈیفالٹ کیلیبریشن بحال ہو گئی");
+                    toast("Reset to default calibration");
                 })
-                .setNegativeButton("منسوخ", null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
@@ -953,6 +974,8 @@ public class MainActivity extends Activity {
     }
 
     private void toast(String msg) {
-        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        try {
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        } catch (Throwable ignored) {}
     }
 }

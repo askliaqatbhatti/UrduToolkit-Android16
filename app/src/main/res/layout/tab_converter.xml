@@ -22,7 +22,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="زمرہ منتخب کریں"
+                android:text="Category"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:layout_marginBottom="6dp" />
@@ -39,7 +39,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="مقدار درج کریں"
+                android:text="Value"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:layout_marginBottom="6dp" />
@@ -62,7 +62,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="اس یونٹ سے"
+                android:text="From Unit"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:layout_marginBottom="4dp" />
@@ -87,7 +87,7 @@
                     android:id="@+id/conv_swap_btn"
                     android:layout_width="wrap_content"
                     android:layout_height="38dp"
-                    android:text="⇄ تبدیل کریں"
+                    android:text="⇄ Swap Units"
                     android:textColor="@color/accent_emerald"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -100,7 +100,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="اس یونٹ میں"
+                android:text="To Unit"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:layout_marginBottom="4dp" />
@@ -127,7 +127,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="نتیجہ"
+                android:text="Result"
                 android:textColor="@color/accent_emerald"
                 android:textSize="12sp" />
 
@@ -154,7 +154,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="تمام یونٹس میں فوری موازنہ"
+                android:text="All Units Comparison"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"

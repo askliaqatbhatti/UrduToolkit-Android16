@@ -23,7 +23,7 @@
                 android:id="@+id/home_date_greg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="آج کی تاریخ"
+                android:text="Today's Date"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -41,7 +41,7 @@
                 android:id="@+id/home_status_live"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="کنٹرول پینل — ٹیپ کر کے فوری استعمال کریں"
+                android:text="Tap any control tile to use immediately"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:layout_marginTop="6dp" />
@@ -59,7 +59,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="کوئک کنٹرولز"
+                android:text="Quick Controls"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -68,7 +68,7 @@
                 android:id="@+id/btn_refresh_controls"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="تازہ کریں"
+                android:text="Refresh"
                 android:textColor="@color/accent_emerald"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -109,7 +109,7 @@
                     android:id="@+id/status_internet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="آف لائن"
+                    android:text="Offline"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -142,7 +142,7 @@
                     android:id="@+id/status_wifi"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="آف"
+                    android:text="OFF"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -183,7 +183,7 @@
                     android:id="@+id/status_bluetooth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="آف"
+                    android:text="OFF"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -216,7 +216,7 @@
                     android:id="@+id/status_hotspot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="کھولیں"
+                    android:text="Open"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -257,7 +257,7 @@
                     android:id="@+id/status_flashlight"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="بند (فوری ٹوگل)"
+                    android:text="OFF (Instant Toggle)"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -290,7 +290,7 @@
                     android:id="@+id/status_location"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="آف"
+                    android:text="OFF"
                     android:textColor="#E2E8F0"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
@@ -308,7 +308,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ہوم اسکرین پر وجٹ شامل کریں"
+                android:text="Add Widget to Home Screen"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -316,7 +316,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="اینڈرائیڈ 16 کی سیکیورٹی پالیسی کے مطابق فلیش لائٹ ایک ٹیپ پر براہِ راست آن/آف ہوتی ہے، جبکہ انٹرنیٹ، وائی فائی، بلوٹوتھ، ہاٹ سپاٹ اور لوکیشن کے فوری کنٹرول پینل کھولتے ہیں۔"
+                android:text="On Android 16, Flashlight toggles directly in one tap. Internet, Wi-Fi, Bluetooth, Hotspot, and Location open their quick control panels due to Android security rules."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp"
@@ -333,7 +333,7 @@
                     android:layout_width="0dp"
                     android:layout_height="46dp"
                     android:layout_weight="1"
-                    android:text="بڑا وجٹ (4×2)"
+                    android:text="Full Widget (4×2)"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:textSize="13sp"
@@ -346,7 +346,7 @@
                     android:layout_width="0dp"
                     android:layout_height="46dp"
                     android:layout_weight="1"
-                    android:text="چھوٹا وجٹ (4×1)"
+                    android:text="Compact (4×1)"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold"
                     android:textSize="13sp"

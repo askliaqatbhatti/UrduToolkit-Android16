@@ -24,8 +24,8 @@ echo "==> 2. Linking resources & generating R.java..."
     --java "$BUILD_DIR/gen" \
     --min-sdk-version 26 \
     --target-sdk-version 36 \
-    --version-code 1 \
-    --version-name "1.0.0" \
+    --version-code 2 \
+    --version-name "1.0.1" \
     --auto-add-overlay \
     -o "$BUILD_DIR/unsigned_base.apk" \
     "$BUILD_DIR/compiled_res.zip"

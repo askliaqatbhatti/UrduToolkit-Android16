@@ -22,7 +22,7 @@ public final class ExpressionEvaluator {
 
     public static String formatNumber(double value) {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
-            return "غلطی";
+            return "Error";
         }
         if (Math.abs(value) < 1e-12) {
             return "0";

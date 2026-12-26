@@ -7,7 +7,7 @@
     android:gravity="center_vertical"
     android:background="@drawable/bg_widget"
     android:padding="8dp"
-    android:layoutDirection="rtl">
+    android:layoutDirection="ltr">
 
     <LinearLayout
         android:id="@+id/tile_internet"

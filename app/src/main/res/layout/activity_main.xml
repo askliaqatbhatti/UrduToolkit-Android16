@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/bg_root"
-    android:layoutDirection="rtl">
+    android:layoutDirection="ltr">
 
     <!-- Top Header -->
     <LinearLayout

@@ -155,12 +155,12 @@ public final class SystemControlHelper {
         try {
             CameraManager cm = (CameraManager) ctx.getSystemService(Context.CAMERA_SERVICE);
             if (cm == null) {
-                toast(ctx, "فلیش لائٹ دستیاب نہیں ہے");
+                toast(ctx, "Flashlight unavailable on this device");
                 return false;
             }
             String camId = findFlashCameraId(cm);
             if (camId == null) {
-                toast(ctx, "اس موبائل میں فلیش نہیں ملا");
+                toast(ctx, "No camera flash found");
                 return false;
             }
             boolean next = !isTorchOn(ctx);
@@ -169,7 +169,7 @@ public final class SystemControlHelper {
             WidgetUpdater.updateAll(ctx);
             return next;
         } catch (Throwable e) {
-            toast(ctx, "فلیش لائٹ تبدیل نہیں ہو سکی: " + e.getMessage());
+            toast(ctx, "Could not toggle flashlight: " + e.getMessage());
             return isTorchOn(ctx);
         }
     }

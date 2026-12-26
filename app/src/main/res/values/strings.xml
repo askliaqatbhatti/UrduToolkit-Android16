@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">اردو ٹول کٹ</string>
-    <string name="app_subtitle">کیلنڈر • کیلکولیٹر • کنورٹر • پیمانہ</string>
-    <string name="widget_full_name">آل ان ون کنٹرول وجٹ</string>
-    <string name="widget_full_desc">انٹرنیٹ، وائی فائی، بلوٹوتھ، ہاٹ سپاٹ، فلیش لائٹ اور لوکیشن کنٹرول</string>
-    <string name="widget_compact_name">کمپیکٹ کنٹرول وجٹ</string>
-    <string name="widget_compact_desc">ایک لائن میں 6 کوئک کنٹرول آئیکنز</string>
+    <string name="app_name">Smart Toolkit</string>
+    <string name="app_subtitle">Calendar • Calculator • Converter • Ruler</string>
+    <string name="widget_full_name">All-in-One Control Widget</string>
+    <string name="widget_full_desc">Internet, Wi-Fi, Bluetooth, Hotspot, Flashlight &amp; Location controls</string>
+    <string name="widget_compact_name">Compact Control Widget</string>
+    <string name="widget_compact_desc">Single-row bar with 6 quick control icons</string>
 
-    <string name="tab_widgets">کنٹرول</string>
-    <string name="tab_calendar">کیلنڈر</string>
-    <string name="tab_calculator">کیلکولیٹر</string>
-    <string name="tab_converter">کنورٹر</string>
-    <string name="tab_ruler">پیمانہ</string>
+    <string name="tab_widgets">Controls</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_calculator">Calculator</string>
+    <string name="tab_converter">Converter</string>
+    <string name="tab_ruler">Ruler</string>
 
-    <string name="label_internet">انٹرنیٹ</string>
-    <string name="label_wifi">وائی فائی</string>
-    <string name="label_bluetooth">بلوٹوتھ</string>
-    <string name="label_hotspot">ہاٹ سپاٹ</string>
-    <string name="label_flashlight">فلیش لائٹ</string>
-    <string name="label_location">لوکیشن</string>
+    <string name="label_internet">Internet</string>
+    <string name="label_wifi">Wi-Fi</string>
+    <string name="label_bluetooth">Bluetooth</string>
+    <string name="label_hotspot">Hotspot</string>
+    <string name="label_flashlight">Flashlight</string>
+    <string name="label_location">Location</string>
 
-    <string name="state_on">آن</string>
-    <string name="state_off">آف</string>
-    <string name="state_open">کھولیں</string>
-    <string name="state_connected">منسلک</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="state_open">Open</string>
+    <string name="state_connected">Connected</string>
 </resources>

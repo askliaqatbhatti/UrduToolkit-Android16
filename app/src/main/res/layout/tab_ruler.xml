@@ -39,7 +39,7 @@
                     android:id="@+id/ruler_measure_in"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="1.97 انچ"
+                    android:text="1.97 in"
                     android:textColor="@color/accent_amber"
                     android:textSize="13sp"
                     android:layout_marginTop="2dp" />
@@ -49,12 +49,12 @@
                 android:id="@+id/ruler_btn_rotate"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
-                android:text="افقی / عمودی"
+                android:text="Rotate"
                 android:textColor="@color/text_primary"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:background="@drawable/bg_btn_secondary"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:minWidth="0dp"
                 android:textAllCaps="false" />
         </LinearLayout>
@@ -70,7 +70,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="A اور B لائنوں کو انگلی سے کھینچ کر پیمائش کریں"
+                android:text="Drag lines A &amp; B to measure"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
@@ -78,7 +78,7 @@
                 android:id="@+id/ruler_btn_reset"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
-                android:text="ری سیٹ"
+                android:text="Reset"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:background="@drawable/bg_btn_secondary"
@@ -92,7 +92,7 @@
                 android:id="@+id/ruler_btn_calibrate"
                 android:layout_width="wrap_content"
                 android:layout_height="32dp"
-                android:text="کیلیبریٹ"
+                android:text="Calibrate"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="11sp"

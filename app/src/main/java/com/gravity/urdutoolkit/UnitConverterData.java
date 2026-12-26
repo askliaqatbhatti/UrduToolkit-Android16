@@ -38,81 +38,81 @@ public final class UnitConverterData {
 
     public static final Category[] CATEGORIES = {
             // Length (base: meter)
-            new Category("لمبائی (Length)", false, new Unit[]{
-                    new Unit("ملی میٹر (mm)", "mm", 0.001),
-                    new Unit("سینٹی میٹر (cm)", "cm", 0.01),
-                    new Unit("میٹر (m)", "m", 1.0),
-                    new Unit("کلومیٹر (km)", "km", 1000.0),
-                    new Unit("انچ (in)", "in", 0.0254),
-                    new Unit("فٹ (ft)", "ft", 0.3048),
-                    new Unit("گز (yd)", "yd", 0.9144),
-                    new Unit("میل (mi)", "mi", 1609.344)
+            new Category("Length", false, new Unit[]{
+                    new Unit("Millimeter (mm)", "mm", 0.001),
+                    new Unit("Centimeter (cm)", "cm", 0.01),
+                    new Unit("Meter (m)", "m", 1.0),
+                    new Unit("Kilometer (km)", "km", 1000.0),
+                    new Unit("Inch (in)", "in", 0.0254),
+                    new Unit("Foot (ft)", "ft", 0.3048),
+                    new Unit("Yard (yd)", "yd", 0.9144),
+                    new Unit("Mile (mi)", "mi", 1609.344)
             }),
-            // Weight (base: gram) — includes Pakistani units
-            new Category("وزن (Weight)", false, new Unit[]{
-                    new Unit("ملی گرام (mg)", "mg", 0.001),
-                    new Unit("گرام (g)", "g", 1.0),
-                    new Unit("کلوگرام (kg)", "kg", 1000.0),
-                    new Unit("ٹن (tonne)", "t", 1_000_000.0),
-                    new Unit("اونس (oz)", "oz", 28.349523125),
-                    new Unit("پاؤنڈ (lb)", "lb", 453.59237),
-                    new Unit("ماشہ (Masha)", "ماشہ", 0.972),
-                    new Unit("تولہ (Tola)", "تولہ", 11.6638038),
-                    new Unit("سیر (Seer)", "سیر", 933.1043),
-                    new Unit("من (40 kg Maund)", "من", 40_000.0)
+            // Weight (base: gram) — includes Pakistani traditional units
+            new Category("Weight", false, new Unit[]{
+                    new Unit("Milligram (mg)", "mg", 0.001),
+                    new Unit("Gram (g)", "g", 1.0),
+                    new Unit("Kilogram (kg)", "kg", 1000.0),
+                    new Unit("Tonne (t)", "t", 1_000_000.0),
+                    new Unit("Ounce (oz)", "oz", 28.349523125),
+                    new Unit("Pound (lb)", "lb", 453.59237),
+                    new Unit("Masha", "masha", 0.972),
+                    new Unit("Tola", "tola", 11.6638038),
+                    new Unit("Seer", "seer", 933.1043),
+                    new Unit("Maund (40 kg)", "maund", 40_000.0)
             }),
-            // Area (base: sq meter) — includes Pakistani land units (Marla / Kanal)
-            new Category("رقبہ (Area)", false, new Unit[]{
-                    new Unit("مربع سینٹی میٹر (cm²)", "cm²", 0.0001),
-                    new Unit("مربع میٹر (m²)", "m²", 1.0),
-                    new Unit("مربع فٹ (ft²)", "ft²", 0.09290304),
-                    new Unit("مربع گز (yd²)", "yd²", 0.83612736),
-                    new Unit("مرلہ (272.25 ft²)", "مرلہ", 25.29285264),
-                    new Unit("مرلہ چھوٹا (225 ft²)", "مرلہ(225)", 20.903184),
-                    new Unit("کنال (20 مرلہ)", "کنال", 505.8570528),
-                    new Unit("ایکڑ (Acre)", "ایکڑ", 4046.8564224),
-                    new Unit("ہیکٹر (Hectare)", "ha", 10_000.0),
-                    new Unit("مربع کلومیٹر (km²)", "km²", 1_000_000.0)
+            // Area (base: sq meter) — includes Pakistani land units
+            new Category("Area", false, new Unit[]{
+                    new Unit("Sq. Centimeter (cm²)", "cm²", 0.0001),
+                    new Unit("Sq. Meter (m²)", "m²", 1.0),
+                    new Unit("Sq. Foot (ft²)", "ft²", 0.09290304),
+                    new Unit("Sq. Yard (yd²)", "yd²", 0.83612736),
+                    new Unit("Marla (272.25 ft²)", "marla", 25.29285264),
+                    new Unit("Marla (225 ft²)", "marla(225)", 20.903184),
+                    new Unit("Kanal (20 Marla)", "kanal", 505.8570528),
+                    new Unit("Acre", "acre", 4046.8564224),
+                    new Unit("Hectare (ha)", "ha", 10_000.0),
+                    new Unit("Sq. Kilometer (km²)", "km²", 1_000_000.0)
             }),
             // Temperature (special formula)
-            new Category("درجہ حرارت (Temperature)", true, new Unit[]{
-                    new Unit("سیلسیس (°C)", "°C", 1.0),
-                    new Unit("فارن ہائیٹ (°F)", "°F", 1.0),
-                    new Unit("کیلون (K)", "K", 1.0)
+            new Category("Temperature", true, new Unit[]{
+                    new Unit("Celsius (°C)", "°C", 1.0),
+                    new Unit("Fahrenheit (°F)", "°F", 1.0),
+                    new Unit("Kelvin (K)", "K", 1.0)
             }),
             // Volume (base: liter)
-            new Category("حجم (Volume)", false, new Unit[]{
-                    new Unit("ملی لیٹر (mL)", "mL", 0.001),
-                    new Unit("لیٹر (L)", "L", 1.0),
-                    new Unit("کپ (Cup)", "cup", 0.236588),
-                    new Unit("پنٹ (Pint)", "pt", 0.473176),
-                    new Unit("گیلن (US Gal)", "gal", 3.785411784),
-                    new Unit("مکعب میٹر (m³)", "m³", 1000.0)
+            new Category("Volume", false, new Unit[]{
+                    new Unit("Milliliter (mL)", "mL", 0.001),
+                    new Unit("Liter (L)", "L", 1.0),
+                    new Unit("Cup", "cup", 0.236588),
+                    new Unit("Pint (pt)", "pt", 0.473176),
+                    new Unit("US Gallon (gal)", "gal", 3.785411784),
+                    new Unit("Cubic Meter (m³)", "m³", 1000.0)
             }),
             // Speed (base: m/s)
-            new Category("رفتار (Speed)", false, new Unit[]{
-                    new Unit("میٹر/سیکنڈ (m/s)", "m/s", 1.0),
-                    new Unit("کلومیٹر/گھنٹہ (km/h)", "km/h", 1.0 / 3.6),
-                    new Unit("میل/گھنٹہ (mph)", "mph", 0.44704),
-                    new Unit("ناٹ (Knot)", "kn", 0.514444444)
+            new Category("Speed", false, new Unit[]{
+                    new Unit("Meters/sec (m/s)", "m/s", 1.0),
+                    new Unit("Kilometers/hr (km/h)", "km/h", 1.0 / 3.6),
+                    new Unit("Miles/hr (mph)", "mph", 0.44704),
+                    new Unit("Knot (kn)", "kn", 0.514444444)
             }),
             // Time (base: second)
-            new Category("وقت (Time)", false, new Unit[]{
-                    new Unit("سیکنڈ (s)", "s", 1.0),
-                    new Unit("منٹ (min)", "min", 60.0),
-                    new Unit("گھنٹہ (hr)", "hr", 3600.0),
-                    new Unit("دن (Day)", "دن", 86_400.0),
-                    new Unit("ہفتہ (Week)", "ہفتہ", 604_800.0),
-                    new Unit("مہینہ (30 دن)", "ماہ", 2_592_000.0),
-                    new Unit("سال (365 دن)", "سال", 31_536_000.0)
+            new Category("Time", false, new Unit[]{
+                    new Unit("Second (s)", "s", 1.0),
+                    new Unit("Minute (min)", "min", 60.0),
+                    new Unit("Hour (hr)", "hr", 3600.0),
+                    new Unit("Day", "d", 86_400.0),
+                    new Unit("Week", "wk", 604_800.0),
+                    new Unit("Month (30 days)", "mo", 2_592_000.0),
+                    new Unit("Year (365 days)", "yr", 31_536_000.0)
             }),
             // Digital storage (base: byte, 1024-based)
-            new Category("ڈیٹا (Storage)", false, new Unit[]{
-                    new Unit("بائٹ (B)", "B", 1.0),
-                    new Unit("کلوبائٹ (KB)", "KB", 1024.0),
-                    new Unit("میگابائٹ (MB)", "MB", 1024.0 * 1024.0),
-                    new Unit("گیگابائٹ (GB)", "GB", 1024.0 * 1024.0 * 1024.0),
-                    new Unit("ٹیرابائٹ (TB)", "TB", 1024.0 * 1024.0 * 1024.0 * 1024.0)
+            new Category("Data Storage", false, new Unit[]{
+                    new Unit("Byte (B)", "B", 1.0),
+                    new Unit("Kilobyte (KB)", "KB", 1024.0),
+                    new Unit("Megabyte (MB)", "MB", 1024.0 * 1024.0),
+                    new Unit("Gigabyte (GB)", "GB", 1024.0 * 1024.0 * 1024.0),
+                    new Unit("Terabyte (TB)", "TB", 1024.0 * 1024.0 * 1024.0 * 1024.0)
             })
     };
 
